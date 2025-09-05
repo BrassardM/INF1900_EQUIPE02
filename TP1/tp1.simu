@@ -1,0 +1,84 @@
+<circuit type="simulide_0.1" reactStep="50" animate="0" noLinStep="10" noLinAcc="5" speed="1000000">
+ 
+Node-12: 
+<item x="-356" rotation="0" id="Node-36" y="-220" itemtype="Node" labelx="-16" vflip="1" Show_id="false" valLabRot="0" objectName="Node-12" labely="-24" hflip="1" valLabely="0" valLabelx="0" labelrot="0"/>
+ 
+Node-11: 
+<item x="-356" rotation="0" id="Node-32" y="-276" itemtype="Node" labelx="-16" vflip="1" Show_id="false" valLabRot="0" objectName="Node-11" labely="-24" hflip="1" valLabely="0" valLabelx="0" labelrot="0"/>
+ 
+Node-10: 
+<item x="-628" rotation="0" id="Node-28" y="-180" itemtype="Node" labelx="-16" vflip="1" Show_id="false" valLabRot="0" objectName="Node-10" labely="-24" hflip="1" valLabely="0" valLabelx="0" labelrot="0"/>
+ 
+Push-9: 
+<item x="-628" rotation="90" id="Push-9" y="-204" itemtype="Push" labelx="-16" vflip="1" Show_id="false" valLabRot="0" objectName="Push-9" labely="-24" hflip="1" valLabely="0" Norm_Close="false" valLabelx="0" labelrot="0"/>
+ 
+Resistor-8: 
+<item Show_id="false" labely="-20" Resistance="1.5" Unit=" kΩ" labelx="-12" hflip="1" labelrot="0" id="Resistor-8" itemtype="Resistor" rotation="90" vflip="1" Show_res="true" valLabely="6" valLabRot="0" valLabelx="-16" x="-356" objectName="Resistor-8" y="-188"/>
+ 
+Resistor-7: 
+<item Show_id="false" labely="-20" Resistance="1" Unit=" MΩ" labelx="-12" hflip="1" labelrot="0" id="Resistor-7" itemtype="Resistor" rotation="90" vflip="1" Show_res="true" valLabely="6" valLabRot="0" valLabelx="-16" x="-628" objectName="Resistor-7" y="-148"/>
+ 
+Resistor-6: 
+<item Show_id="false" labely="-20" Resistance="10" Unit=" kΩ" labelx="-12" hflip="1" labelrot="0" id="Resistor-6" itemtype="Resistor" rotation="90" vflip="1" Show_res="true" valLabely="6" valLabRot="0" valLabelx="-16" x="-628" objectName="Resistor-6" y="-260"/>
+ 
+Rail-5: 
+<item Show_id="false" labely="-24" Unit=" V" labelx="-16" hflip="1" labelrot="0" id="Rail-5" itemtype="Rail" rotation="0" vflip="1" Show_Volt="true" valLabely="8" Voltage="5" valLabRot="0" valLabelx="-16" x="-652" objectName="Rail-5" y="-316"/>
+ 
+atmega324a-4: 
+<item Ser_Monitor="false" Show_id="true" labely="-20" labelx="0" hflip="1" labelrot="0" Mhz="8" id="atmega324a-1" Logic_Symbol="false" itemtype="AVR" rotation="0" vflip="1" valLabely="0" Ser_Port="false" valLabRot="0" valLabelx="0" eeprom="255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255" x="-524" objectName="atmega324a-4" y="-308" Program="tp1.hex"/>
+ 
+Led-3: 
+<item Show_id="false" labely="-24" Resistance="0.6" labelx="-16" hflip="1" Grounded="false" labelrot="0" MaxCurrent="0.03" id="Led-3" itemtype="Led" rotation="-90" vflip="1" Threshold="2.4" valLabely="0" Color="0" valLabRot="0" valLabelx="0" x="-332" objectName="Led-3" y="-252"/>
+ 
+Led-2: 
+<item Show_id="false" labely="-24" Resistance="0.6" labelx="-16" hflip="1" Grounded="false" labelrot="0" MaxCurrent="0.03" id="Led-1" itemtype="Led" rotation="90" vflip="1" Threshold="2.4" valLabely="0" Color="0" valLabRot="0" valLabelx="0" x="-380" objectName="Led-2" y="-252"/>
+ 
+Ground-1: 
+<item x="-628" rotation="0" id="Ground-32" y="-92" itemtype="Ground" labelx="-16" vflip="1" Show_id="false" valLabRot="0" objectName="Ground-1" labely="8" hflip="1" valLabely="0" valLabelx="0" labelrot="0"/>
+ 
+Connector-13: 
+<item Show_id="false" labely="-24" endpinid="Resistor-6-rPin" labelx="-16" hflip="1" labelrot="0" id="Connector-12" itemtype="Connector" rotation="0" vflip="1" enodeid="Circ_eNode-14" pointList="-628,-220,-628,-244" valLabely="0" valLabRot="0" valLabelx="0" startpinid="Push-9-lnod" x="-628" objectName="Connector-13" y="-220"/>
+ 
+Connector-15: 
+<item Show_id="false" labely="-24" endpinid="Rail-5-outnod" labelx="-16" hflip="1" labelrot="0" id="Connector-13" itemtype="Connector" rotation="0" vflip="1" enodeid="Circ_eNode-16" pointList="-628,-276,-628,-316,-636,-316" valLabely="0" valLabRot="0" valLabelx="0" startpinid="Resistor-6-lPin" x="-628" objectName="Connector-15" y="-276"/>
+ 
+Connector-17: 
+<item Show_id="false" labely="-24" endpinid="Node-10-0" labelx="-16" hflip="1" labelrot="0" id="Connector-14" itemtype="Connector" rotation="0" vflip="1" enodeid="Circ_eNode-18" pointList="-628,-164,-628,-180" valLabely="0" valLabRot="0" valLabelx="0" startpinid="Resistor-7-lPin" x="-628" objectName="Connector-17" y="-164"/>
+ 
+Connector-19: 
+<item Show_id="false" labely="-24" endpinid="Push-9-rnod" labelx="-16" hflip="1" labelrot="0" id="Connector-29" itemtype="Connector" rotation="0" vflip="1" enodeid="Circ_eNode-18" pointList="-628,-180,-628,-188" valLabely="0" valLabRot="0" valLabelx="0" startpinid="Node-10-2" x="-628" objectName="Connector-19" y="-180"/>
+ 
+Connector-20: 
+<item Show_id="false" labely="-24" endpinid="atmega324a-4-PD2" labelx="-16" hflip="1" labelrot="0" id="Connector-30" itemtype="Connector" rotation="0" vflip="1" enodeid="Circ_eNode-18" pointList="-628,-180,-532,-180" valLabely="0" valLabRot="0" valLabelx="0" startpinid="Node-10-1" x="-628" objectName="Connector-20" y="-180"/>
+ 
+Connector-21: 
+<item Show_id="false" labely="-24" endpinid="Node-11-0" labelx="-16" hflip="1" labelrot="0" id="Connector-31" itemtype="Connector" rotation="0" vflip="1" enodeid="Circ_eNode-22" pointList="-468,-300,-356,-300,-356,-276" valLabely="0" valLabRot="0" valLabelx="0" startpinid="atmega324a-4-PA0" x="-468" objectName="Connector-21" y="-300"/>
+ 
+Connector-23: 
+<item Show_id="false" labely="-24" endpinid="Led-3-rPin" labelx="-16" hflip="1" labelrot="0" id="Connector-33" itemtype="Connector" rotation="0" vflip="1" enodeid="Circ_eNode-22" pointList="-356,-276,-332,-276,-332,-268" valLabely="0" valLabRot="0" valLabelx="0" startpinid="Node-11-2" x="-356" objectName="Connector-23" y="-276"/>
+ 
+Connector-24: 
+<item Show_id="false" labely="-24" endpinid="Led-2-lPin" labelx="-16" hflip="1" labelrot="0" id="Connector-34" itemtype="Connector" rotation="0" vflip="1" enodeid="Circ_eNode-22" pointList="-356,-276,-380,-276,-380,-268" valLabely="0" valLabRot="0" valLabelx="0" startpinid="Node-11-1" x="-356" objectName="Connector-24" y="-276"/>
+ 
+Connector-25: 
+<item Show_id="false" labely="-24" endpinid="Node-12-0" labelx="-16" hflip="1" labelrot="0" id="Connector-35" itemtype="Connector" rotation="0" vflip="1" enodeid="Circ_eNode-26" pointList="-380,-236,-380,-220,-356,-220" valLabely="0" valLabRot="0" valLabelx="0" startpinid="Led-2-rPin" x="-380" objectName="Connector-25" y="-236"/>
+ 
+Connector-27: 
+<item Show_id="false" labely="-24" endpinid="Led-3-lPin" labelx="-16" hflip="1" labelrot="0" id="Connector-37" itemtype="Connector" rotation="0" vflip="1" enodeid="Circ_eNode-26" pointList="-356,-220,-332,-220,-332,-236" valLabely="0" valLabRot="0" valLabelx="0" startpinid="Node-12-2" x="-356" objectName="Connector-27" y="-220"/>
+ 
+Connector-28: 
+<item Show_id="false" labely="-24" endpinid="Resistor-8-lPin" labelx="-16" hflip="1" labelrot="0" id="Connector-38" itemtype="Connector" rotation="0" vflip="1" enodeid="Circ_eNode-26" pointList="-356,-220,-356,-204" valLabely="0" valLabRot="0" valLabelx="0" startpinid="Node-12-1" x="-356" objectName="Connector-28" y="-220"/>
+ 
+Connector-29: 
+<item Show_id="false" labely="-24" endpinid="atmega324a-4-PA1" labelx="-16" hflip="1" labelrot="0" id="Connector-39" itemtype="Connector" rotation="0" vflip="1" enodeid="Circ_eNode-30" pointList="-356,-172,-356,-156,-412,-156,-412,-292,-468,-292" valLabely="0" valLabRot="0" valLabelx="0" startpinid="Resistor-8-rPin" x="-356" objectName="Connector-29" y="-172"/>
+ 
+Connector-31: 
+<item Show_id="false" labely="-24" endpinid="Ground-1-Gnd" labelx="-16" hflip="1" labelrot="0" id="Connector-33" itemtype="Connector" rotation="0" vflip="1" enodeid="Circ_eNode-32" pointList="-628,-132,-628,-108" valLabely="0" valLabRot="0" valLabelx="0" startpinid="Resistor-7-rPin" x="-628" objectName="Connector-31" y="-132"/>
+ 
+PlotterWidget-33: 
+<item pos="" cursor="" minimumWidth="200" layoutDirection="0" locale="" width="200" y="0" minimumSize="" toolTipDuration="-1" sizeIncrement="" minimized="false" statusTip="" sizeHint="" x="0" autoFillBackground="false" MinVolt="-500" tabletTracking="false" whatsThis="" inputMethodHints="0" height="200" objectName="PlotterWidget-33" Tracks="1" palette="" sizePolicy="" Scale="1" childrenRect="" focusPolicy="0" MaxVolt="500" windowIconText="" maximumSize="" maximumHeight="200" accessibleDescription="" windowFilePath="" updatesEnabled="true" mouseTracking="false" windowModality="0" minimumHeight="200" frameGeometry="" normalGeometry="" contextMenuPolicy="1" itemtype="Plotter" font="Noto Sans,9,-1,5,50,0,0,0,0,0" visible="false" windowModified="false" maximized="false" maximumWidth="1000" focus="false" windowTitle="" frameSize="" toolTip="" baseSize="" windowIcon="" acceptDrops="false" size="" rect="" windowOpacity="1" childrenRegion="" geometry="" enabled="true" fullScreen="false" minimumSizeHint="" styleSheet="" modal="false" isActiveWindow="true" accessibleName=""/>
+ 
+SerialPortWidget-34: 
+<item pos="" cursor="" minimumWidth="0" layoutDirection="0" locale="" width="313" y="0" minimumSize="" toolTipDuration="-1" sizeIncrement="" minimized="false" statusTip="" sizeHint="" x="0" autoFillBackground="false" tabletTracking="false" whatsThis="" inputMethodHints="0" height="141" objectName="SerialPortWidget-34" palette="" sizePolicy="" childrenRect="" focusPolicy="0" windowIconText="" maximumSize="" maximumHeight="170" accessibleDescription="" windowFilePath="" updatesEnabled="true" mouseTracking="false" windowModality="0" minimumHeight="0" frameGeometry="" normalGeometry="" contextMenuPolicy="1" itemtype="SerialPort" font="Noto Sans,9,-1,5,50,0,0,0,0,0" SettingsProp="ttyS0,0,3,0,0,0" visible="false" windowModified="false" maximized="false" maximumWidth="450" focus="false" windowTitle="Settings" frameSize="" toolTip="" baseSize="" windowIcon="" acceptDrops="false" size="" rect="" windowOpacity="1" childrenRegion="" geometry="" enabled="true" fullScreen="false" minimumSizeHint="" styleSheet="" modal="false" isActiveWindow="true" accessibleName=""/>
+ 
+</circuit>
