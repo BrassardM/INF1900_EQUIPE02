@@ -1,9 +1,16 @@
 /**
-* DESCRIPTION OF FILE (THIS IS A TEMPLATE CHANGE THIS)
-* \file   template.cpp
-* \author Matthew Brassard & David Pretty
-* \date   DAY/MONTH/YEAR
-* Created 09/09/2025
+* AUTHORS
+* 
+*   Matthew Brassard & David Pretty
+* 
+* DESCRIPTION
+*          
+*   starts here
+* 
+* HARDWARE_IDENTIFICATION 
+* 
+*   starts here
+*   
 */
 
 #define F_CPU 8000000
@@ -14,36 +21,26 @@
 #define PORT_INPUT 0x00
 #define PORT_OUTPUT 0xFF
 
-#define DEBOUNCE_TIME 10u
+#define DEBOUNCE_TIME 30
 
 typedef volatile uint8_t Port;
+typedef volatile uint8_t Pin;
 typedef uint8_t Mask;
 
-/**
- * Debounce system for input
- * @param {Port} portInput - Port that will be read .
- * @param {Mask} maskInput - Mask for the pin that will be read.
- * @param {bool} previousCLick - Previous input to not repeat debounce timer.
- * @returns {bool} Whether the click is valid or not.
- */
-
-bool isClick(const Port& portInput, const Mask& maskInput, bool previousClick = false){
-    if (portInput & maskInput){
+bool isClick(const Pin& pinInput, const Mask& maskInput, bool previousClick){
+    if (pinInput & maskInput){
         if (previousClick) {
             return true;
         }
 
         _delay_ms(DEBOUNCE_TIME);
         
-        return (portInput & maskInput);
+        return (pinInput & maskInput);
     }
 
     return false;
 }
 
-/*
- * Main Function
-*/
 int main(void) {
     // Initialize ports
     DDRA = PORT_OUTPUT; 

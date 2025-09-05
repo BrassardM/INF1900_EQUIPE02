@@ -1,184 +1,218 @@
 /**
-* DESCRIPTION OF FILE (THIS IS A TEMPLATE CHANGE THIS)
-* \file   tp2Probleme2.cpp
-* \author Matthew Brassard & David Pretty
-* \date   05/09/2025
-* Created 02/09/2025
-*/
+ * AUTHORS
+ *
+ *   Matthew Brassard & David Pretty
+ *
+ * DESCRIPTION
+ *
+ *   Program handles LED Color based on a pattern of button presses and releases, setting the LED between red, green, amber and off.
+ *
+ * HARDWARE_IDENTIFICATION
+ *
+ *  LED + connected to Port A1
+ *  LED - connected to Port A0
+ *  Push Button connected to Pin D2
+ *
+ * STATE TABLE
+ *
+ *__________________: Push Button State :___________________
+ * State        | Button Press | Next State     | LED Color
+ * DEFAULT              0        DEFAULT          RED
+ * DEFAULT              1        FIRST_PRESS      AMBER
+ * FIRST_PRESS          0        FIRST_RELEASE    GREEN
+ * FIRST_PRESS          1        FIRST_PRESS      AMBER
+ * FIRST_RELEASE        0        FIRST_RELEASE    GREEN
+ * FIRST_RELEASE        1        SECOND_PRESS     RED
+ * SECOND_PRESS         0        SECOND_RELEASE   NONE
+ * SECOND_PRESS         1        SECOND_PRESS     RED
+ * SECOND_RELEASE       0        SECOND_RELEASE   NONE
+ * SECOND_RELEASE       1        FINAL_PRESS      GREEN
+ * FINAL_PRESS          0        DEFAULT          RED
+ * FINAL_PRESS          1        FINAL_PRESS      GREEN
+ *
+ */
 
 #define F_CPU 8000000
 #include <util/delay.h>
 
-#include <avr/io.h> 
+#include <avr/io.h>
 
 #define PORT_INPUT 0x00
 #define PORT_OUTPUT 0xFF
 
-#define DEBOUNCE_TIME 10u
+#define DEBOUNCE_TIME 30
 
-#define MASK_D2 1 << DDD2
+#define MASK_D2 1 << PD2
 
-#define LED_GREEN 1 
-#define LED_RED 1 << DDA1 
-#define LED_OFF 0
+#define LED_GREEN 1 << PA0
+#define LED_RED 1 << PA1
+#define LED_OFF ~(1 << PA0 | 1 << PA1)
 
 #define LED_WAIT 2000
 
 #define AMBER_WAIT 5
 
+typedef volatile uint8_t Pin;
 typedef volatile uint8_t Port;
 typedef uint8_t Mask;
 
-void ledAmber(Port& port){
-    port = LED_RED;
+void setLEDAmber(Port &port)
+{
+    port &= LED_OFF;
+    port |= LED_RED;
     _delay_ms(AMBER_WAIT);
-    port = LED_GREEN;
+    port &= LED_OFF;
+    port |= LED_GREEN;
     _delay_ms(AMBER_WAIT);
-} 
+}
 
-/**
-* Debounce system for input
-* @param {Port} portInput - Port that will be read .
-* @param {Mask} maskInput - Mask for the pin that will be read.
-* @param {bool} previousCLick - Previous input to not repeat debounce timer.
-* @returns {bool} Whether the click is valid or not.
-*/
-
-bool isClick(const Port& portInput, const Mask& maskInput, bool previousClick = false){
-    if (portInput & maskInput){
-        if (previousClick) {
+bool isClick(const Pin &pinInput, Mask maskInput, bool previousClick)
+{
+    if (pinInput & maskInput)
+    {
+        if (previousClick)
+        {
             return true;
         }
-        
+
         _delay_ms(DEBOUNCE_TIME);
-        
-        return (portInput & maskInput);
+
+        return (pinInput & maskInput);
     }
-    
+
     return false;
 }
 
-enum class ButtonState {PRESSED, RELEASED};
+enum class PushButtonState
+{
+    DEFAULT,
+    FIRST_PRESS,
+    FIRST_RELEASE,
+    SECOND_PRESS,
+    SECOND_RELEASE,
+    FINAL_PRESS
+};
 
-/**
-* Machine that returns true solely when click is released.
-* @param {bool} click - Input for state machine.
-* @param {ButtonState} currentState - Current button state.
-* @returns {bool} Whether the machine has been released or not.
-* 
-*____________: TABLE :____________ 
-* State    | In | Next State | Out
-* PRESSED    0    RELEASED     1
-* PRESSED    1    PRESSED      0
-* RELEASED   0    RELEASED     0
-* RELEASED   1    PRESSED      0
-*/
+enum class LEDColorOutput
+{
+    RED,
+    GREEN,
+    AMBER,
+    NONE
+};
 
-bool calculateButtonStateMachine(bool click, ButtonState& currentState){
-    switch(currentState){
-        case ButtonState::RELEASED:
-            if(click){
-                currentState = ButtonState::PRESSED;
-            }
-            break;
-        case ButtonState::PRESSED:
-            if(!click){
-                currentState = ButtonState::RELEASED;
-                return true;
-            }
-            break;
-    }
-    return false;
-}
-
-enum class LEDColorState {RED, GREEN, NONE};
-
-/**
-* Machine that returns after third release.
-* @param {bool} buttonStateInput - If the button is released.
-* @param {LEDColorState} currentState - Current LEDColorState state.
-* 
-* _____________: TABLE :______________
-* State          | In | Next State     
-* RED             0    RED             
-* RED             1    GREEN           
-* GREEN           0    GREEN           
-* GREEN           1    NONE            
-* NONE            0    NONE            
-* NONE            1    RED             
-*/
-
-void calculateLEDColorStateMachine(bool buttonStateInput, LEDColorState& currentState){
-    switch (currentState){
-        case LEDColorState::RED:
-            if(buttonStateInput){
-                currentState = LEDColorState::GREEN;
-            }
-            break;
-        case LEDColorState::GREEN:
-            if(buttonStateInput){
-                currentState = LEDColorState::NONE;
-            }
-            break;
-        case LEDColorState::NONE:
-            if(buttonStateInput){
-                currentState = LEDColor::RED;
-            }
-            break;
-    }
-}
-
-/**
-* Function that changes LED color based on state and whether the button is pressed.
-* @param {Port} port - Port that contains the LED.
-* @param {LEDColorState} color - Contains the state of the LED.
-* @param {bool} pressed - Whether the button is pressed. 
-*/
-void setLEDColor(Port& port, LEDColorState color, bool pressed){
-    switch (color){
-        case(LEDColorState::RED) : 
-        if (pressed) 
-            ledAmber(port);
-        else 
-            port = LED_RED;
+LEDColorOutput calculateButtonStateMachine(bool press, PushButtonState &currentState)
+{
+    LEDColorOutput output = {};
+    switch (currentState)
+    {
+    case PushButtonState::DEFAULT:
+        if (press)
+        {
+            currentState = PushButtonState::FIRST_PRESS;
+            output = LEDColorOutput::AMBER;
+        }
+        else
+        {
+            output = LEDColorOutput::RED;
+        }
         break;
-        case(LEDColorState::GREEN) : 
-        if (pressed) 
-            port = LED_RED;
-        else 
-            port = LED_GREEN;
+    case PushButtonState::FIRST_PRESS:
+        if (press)
+        {
+            output = LEDColorOutput::AMBER;
+        }
+        else
+        {
+            currentState = PushButtonState::FIRST_RELEASE;
+            output = LEDColorOutput::GREEN;
+        }
         break;
-        case(LEDColorState::NONE) : 
-            if (pressed) 
-            port = LED_GREEN;
-        else 
-            port = LED_NONE;
+    case PushButtonState::FIRST_RELEASE:
+        if (press)
+        {
+            currentState = PushButtonState::SECOND_PRESS;
+            output = LEDColorOutput::RED;
+        }
+        else
+        {
+            output = LEDColorOutput::GREEN;
+        }
+        break;
+    case PushButtonState::SECOND_PRESS:
+        if (press)
+        {
+            output = LEDColorOutput::RED;
+        }
+        else
+        {
+            currentState = PushButtonState::SECOND_RELEASE;
+            output = LEDColorOutput::NONE;
+        }
+        break;
+    case PushButtonState::SECOND_RELEASE:
+        if (press)
+        {
+            currentState = PushButtonState::FINAL_PRESS;
+            output = LEDColorOutput::GREEN;
+        }
+        else
+        {
+            output = LEDColorOutput::NONE;
+        }
+        break;
+    case PushButtonState::FINAL_PRESS:
+        if (press)
+        {
+            output = LEDColorOutput::GREEN;
+        }
+        else
+        {
+            currentState = PushButtonState::DEFAULT;
+            output = LEDColorOutput::RED;
+        }
         break;
     }
+    return output;
 }
 
-/*
-* Main Function
-*/
-int main(void) {
-    // Initialize ports
-    DDRA = PORT_OUTPUT; 
-    DDRB = PORT_OUTPUT; 
-    DDRC = PORT_OUTPUT; 
-    DDRD = PORT_INPUT; 
-    
-    // Initialize variables
-    bool click = false;
-    bool released = false;
-    ButtonState buttonState = ButtonState::RELEASED;
-    LEDColorState ledColorState = LEDColorState::RED;
+void setLEDColor(Port &port, LEDColorOutput color)
+{
+    switch (color)
+    {
+    case LEDColorOutput::RED:
+        port &= LED_OFF;
+        port |= LED_RED;
+        break;
+    case LEDColorOutput::AMBER:
+        setLEDAmber(port);
+        break;
+    case LEDColorOutput::GREEN:
+        port &= LED_OFF;
+        port |= LED_GREEN;
+        break;
+    case LEDColorOutput::NONE:
+        port &= LED_OFF;
+        break;
+    }
+}
 
-    //main loop
-    while(true) {
-        click = isClick(PIND, MASK_D2, click);
-        released = calculateButtonStateMachine(click,buttonState);
-        calculateLEDColorStateMachine(released,ledColorState);
-        setLEDColor(PORTA, ledColorState, click);
+int main(void)
+{
+    DDRA = PORT_OUTPUT;
+    DDRB = PORT_OUTPUT;
+    DDRC = PORT_OUTPUT;
+    DDRD = PORT_INPUT;
+
+    bool press = false;
+    PushButtonState buttonState = PushButtonState::DEFAULT;
+    LEDColorOutput color = LEDColorOutput::RED;
+
+    while (true)
+    {
+        press = isClick(PIND, MASK_D2, press);
+        color = calculateButtonStateMachine(press, buttonState);
+        setLEDColor(PORTA, color);
     }
 
     return 0;
